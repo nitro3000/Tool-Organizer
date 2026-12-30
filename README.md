@@ -42,6 +42,21 @@ Solid butterfly connectors extruded straight from bottom to top (no `hull()` tap
 
 - **Parametric connector source:** [`organizer_connector.scad`](organizer_connector.scad)
 
+## One-Sided Magnetic Wall Bracket / End Cap (`0%` Supports)
+
+Sticks flat onto any metal wall / toolbox via **two `Ø10 × 3 mm` round magnets**, letting you slide any organizer bin straight down onto the one-sided `tight` dovetail rail until it rests on the integrated **`3.0 mm` bottom stopper ledge** (`6.0 mm` under the bin).
+
+| Front (One-Sided Dovetail + Bottom Stopper) | Back (`2× Ø10×3 mm` Magnet Pockets) | Mounted on `70×50×30` Bin |
+| :---: | :---: | :---: |
+| ![Bracket front](images/preview_bracket_front.png) | ![Bracket back](images/preview_bracket_back.png) | ![Bracket mounted](images/preview_bracket_assembly_bottom.png) |
+
+| File | Format | Print Dimensions (Flat on Back) | Mass (100% PLA) |
+| :--- | :---: | :---: | :---: |
+| [`magnetic_wall_bracket.3mf`](magnetic_wall_bracket.3mf) | 3MF *(recommended)* | `20.00 × 32.50 × 8.40 mm` | `~3.1 g` |
+| [`magnetic_wall_bracket.stl`](magnetic_wall_bracket.stl) | STL | `20.00 × 32.50 × 8.40 mm` | `~3.1 g` |
+
+- **Parametric bracket source:** [`organizer_magnetic_bracket.scad`](organizer_magnetic_bracket.scad)
+
 ## 270 mm Drawer Master Puzzle Grid (Design Rule)
 
 The drawer depth is **`270 mm`** (`200 + 70 mm`). Every new bin size in this project inherits its side-groove positions from a single fixed **Master Puzzle Grid** so that any combination of bins totaling `270 mm` locks together with **flush front (`0 mm`) and back (`270 mm`) edges**:
