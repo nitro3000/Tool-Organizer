@@ -23,17 +23,21 @@ Parametric 3D-printable tool organizer bins matching the exact dovetail connecto
 
 - **Parametric OpenSCAD source:** [`modular_organizer.scad`](modular_organizer.scad)
 
-## Matching Butterfly Connectors (`0%` Supports — Open Top & Bottom)
+## Matching Butterfly Connectors (`0%` Supports — Full-Height `29.5 mm`, Tight Default)
 
-Solid butterfly connectors extruded straight from bottom to top (no `hull()` taper/capping), so the waist grooves stay sharp and slide smoothly into the full-height bin grooves from either end.
+Solid butterfly connectors extruded straight from bottom to top (no `hull()` taper/capping), extended to **`29.5 mm`** to span the full height of the `30.0 mm` bins. **`tight`** (`c_w = 0.12 mm`, `half_t = 2.45 mm`) is the verified default for the Anycubic Kobra X.
 
-![Connector preview](images/preview_connector.png)
+| Single `29.5 mm` Tight Connector | `20×` Multi-Connector Plate (`89 × 57 mm`) |
+| :---: | :---: |
+| ![Connector preview](images/preview_connector.png) | ![20x Connector Plate](images/preview_connector_plate_20x.png) |
 
-| Fit Variant | 3MF | STL | Width × Thick × Height |
-| :--- | :--- | :--- | :---: |
-| **Standard snug (`fit`)** | [`connector_fit.3mf`](connector_fit.3mf) | [`connector_fit.stl`](connector_fit.stl) | `16.60 × 4.72 × 20.00 mm` |
-| **Press fit (`tight`)** | [`connector_tight.3mf`](connector_tight.3mf) | [`connector_tight.stl`](connector_tight.stl) | `16.93 × 4.90 × 20.00 mm` |
-| **Easy slide (`loose`)** | [`connector_loose.3mf`](connector_loose.3mf) | [`connector_loose.stl`](connector_loose.stl) | `16.19 × 4.50 × 20.00 mm` |
+| Variant / Plate | 3MF (recommended) | STL | Dimensions | Mass (100% PLA) |
+| :--- | :--- | :--- | :---: | :---: |
+| **`tight` *(default, single)*** | [`connector_tight.3mf`](connector_tight.3mf) | [`connector_tight.stl`](connector_tight.stl) | `16.93 × 4.90 × 29.50 mm` | `~2.8 g` |
+| **`tight` 10× plate (`2×5`)** | [`connector_tight_plate_10x.3mf`](connector_tight_plate_10x.3mf) | [`connector_tight_plate_10x.stl`](connector_tight_plate_10x.stl) | `40.93 × 56.90 × 29.50 mm` | `~28.1 g` |
+| **`tight` 20× plate (`4×5`)** | [`connector_tight_plate_20x.3mf`](connector_tight_plate_20x.3mf) | [`connector_tight_plate_20x.stl`](connector_tight_plate_20x.stl) | `88.93 × 56.90 × 29.50 mm` | `~56.2 g` |
+| **`fit` (standard snug)** | [`connector_fit.3mf`](connector_fit.3mf) | [`connector_fit.stl`](connector_fit.stl) | `16.60 × 4.72 × 29.50 mm` | `~2.7 g` |
+| **`loose` (easy slide)** | [`connector_loose.3mf`](connector_loose.3mf) | [`connector_loose.stl`](connector_loose.stl) | `16.19 × 4.50 × 29.50 mm` | `~2.5 g` |
 
 - **Parametric connector source:** [`organizer_connector.scad`](organizer_connector.scad)
 
@@ -57,7 +61,7 @@ The drawer depth is **`270 mm`** (`200 + 70 mm`). Every new bin size in this pro
 
 ## Connector Compatibility
 
-- **Verified Kobra X fit:** `connector_tight` (`c_w = 0.12 mm`, `half_t = 2.45 mm`, `16.93 × 4.90 × 20.00 mm`)
+- **Verified Kobra X fit:** `connector_tight` (`c_w = 0.12 mm`, `half_t = 2.45 mm`, `16.93 × 4.90 × 29.50 mm`)
 - All side grooves run **full height from bottom (`Z = 0`) to top (`Z = 30 mm`) with no bottom capping** (open at both top and bottom):
   - **Opening width:** `15.00 mm`
   - **Entry collar:** `0.40 mm` straight

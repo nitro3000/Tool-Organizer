@@ -1,22 +1,23 @@
 // =============================================================================
-// Modular Tool Organizer Butterfly Dovetail Connectors
+// Modular Tool Organizer Butterfly Dovetail Connectors (Full-Height 29.5 mm)
 // =============================================================================
-// Exact match for `modular_organizer.scad` (200x50x30 & 70x50x30 bins) AND the
-// original uploaded Container50x50.stl / Containers200x50_wavy.STL slots.
+// Exact match for `modular_organizer.scad` full-height open-ended bin grooves
+// (30.0 mm tall bins -> 29.5 mm connector sits 0.25 mm recessed at top & bottom).
 //
-// Female slot per bin wall:
-//   - Outer opening width : 15.00 mm
-//   - Straight entry      :  0.40 mm deep
-//   - Flared pocket       :  2.00 mm deep (15.00 -> 17.80 mm, +1.40 mm/side)
-//   - Total depth/bin     :  2.40 mm  (4.80 mm combined when bins touch)
-//   - Slot height         : 20.50 mm  (clip height = 20.00 mm for clean seat)
-//
+// Verified Anycubic Kobra X fit: "tight" (c_w = 0.12 mm, half_t = 2.45 mm).
 // Prints flat on Z=0 with ZERO supports!
 // =============================================================================
 
 /* [Connector Variant] */
-// "fit" (standard snug, recommended) | "tight" (press fit) | "loose" (easy slide)
-variant = "fit";
+// "tight" (verified Kobra X default) | "fit" (standard snug) | "loose" (easy slide)
+variant = "tight";
+
+/* [Plate Layout] */
+// Set cols=1, rows=1 for a single connector; e.g. 2x5 (10x) or 4x5 (20x) for a print plate
+plate_cols = 1;
+plate_rows = 1;
+pitch_x    = 24.0;   // ~7 mm gap between connectors along X (brim-friendly)
+pitch_y    = 13.0;   // ~8 mm gap between connectors along Y (brim-friendly)
 
 $fn = 32;
 
@@ -27,7 +28,7 @@ slot_entry_d = 0.4;
 slot_total_d = 2.4;
 
 /* [Connector Dimensions] */
-clip_h       = 20.0;   // Fits both 20.50 mm original slots & 30.00 mm full-height slots
+clip_h       = 29.5;   // Full-height for 30.0 mm bins (0.5 mm clearance)
 corner_cham  = 0.35;   // Soft vertical tip chamfers so corners never catch
 
 // Variant clearances:
@@ -35,7 +36,7 @@ corner_cham  = 0.35;   // Soft vertical tip chamfers so corners never catch
 //   half_t  = half of total clip thickness (2.40 mm = flush when bins touch)
 params = (variant == "tight") ? [0.12, 2.45] :
          (variant == "loose") ? [0.35, 2.25] :
-                                [0.22, 2.36];  // "fit" (default)
+                                [0.22, 2.36];  // "fit"
 
 c_w    = params[0];
 half_t = params[1];
@@ -73,4 +74,12 @@ module dovetail_connector() {
         butterfly_2d(0);
 }
 
-dovetail_connector();
+// Centered single connector or multi-connector print plate
+for (cx = [0 : plate_cols - 1], cy = [0 : plate_rows - 1]) {
+    translate([
+        (cx - (plate_cols - 1) / 2) * pitch_x,
+        (cy - (plate_rows - 1) / 2) * pitch_y,
+        0
+    ])
+        dovetail_connector();
+}
