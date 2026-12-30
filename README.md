@@ -17,9 +17,9 @@ Parametric 3D-printable tool organizer bins matching the exact dovetail connecto
 
 - **Parametric OpenSCAD source:** [`modular_organizer.scad`](modular_organizer.scad)
 
-## Matching Butterfly Connectors (`0%` Supports — Solid)
+## Matching Butterfly Connectors (`0%` Supports — Open Top & Bottom)
 
-Solid butterfly connectors matching the bin grooves with a `1.2 mm` tapered bottom lead-in and `0.5 mm` top chamfer for easy insertion.
+Solid butterfly connectors extruded straight from bottom to top (no `hull()` taper/capping), so the waist grooves stay sharp and slide smoothly into the full-height bin grooves from either end.
 
 ![Connector preview](images/preview_connector.png)
 

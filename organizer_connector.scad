@@ -27,10 +27,7 @@ slot_entry_d = 0.4;
 slot_total_d = 2.4;
 
 /* [Connector Dimensions] */
-clip_h       = 20.0;   // Fits cleanly inside 20.50 mm slot height (0.5 mm clearance)
-top_chamfer  = 0.5;    // Soft edge break on top face
-bot_lead_in  = 1.2;    // Tapered bottom lead-in for easy drop-in insertion
-lead_shrink  = 0.5;    // Narrower by 0.5 mm/side at the bottom tip
+clip_h       = 20.0;   // Fits both 20.50 mm original slots & 30.00 mm full-height slots
 corner_cham  = 0.35;   // Soft vertical tip chamfers so corners never catch
 
 // Variant clearances:
@@ -68,33 +65,12 @@ module butterfly_2d(shrink = 0) {
     ]);
 }
 
-// 3D connector standing upright (Z = 0 = insertion bottom, Z = clip_h = flush top)
+// 3D connector standing upright (Z = 0 to Z = clip_h)
+// Pure linear_extrude — NO hull() — so the concave waist grooves stay
+// 100% sharp and open from bottom to top with zero capping.
 module dovetail_connector() {
-    union() {
-        // Tapered bottom lead-in for smooth one-handed drop-in
-        hull() {
-            linear_extrude(height = 0.01, convexity = 6)
-                butterfly_2d(lead_shrink);
-            translate([0, 0, bot_lead_in])
-                linear_extrude(height = 0.01, convexity = 6)
-                    butterfly_2d(0);
-        }
-
-        // Main straight locking body
-        translate([0, 0, bot_lead_in])
-            linear_extrude(height = clip_h - bot_lead_in - top_chamfer, convexity = 6)
-                butterfly_2d(0);
-
-        // Soft top rim chamfer
-        hull() {
-            translate([0, 0, clip_h - top_chamfer])
-                linear_extrude(height = 0.01, convexity = 6)
-                    butterfly_2d(0);
-            translate([0, 0, clip_h])
-                linear_extrude(height = 0.01, convexity = 6)
-                    butterfly_2d(0.3);
-        }
-    }
+    linear_extrude(height = clip_h, convexity = 6)
+        butterfly_2d(0);
 }
 
 dovetail_connector();
