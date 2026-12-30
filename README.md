@@ -17,27 +17,27 @@ Parametric 3D-printable tool organizer bins matching the exact dovetail connecto
 
 - **Parametric OpenSCAD source:** [`modular_organizer.scad`](modular_organizer.scad)
 
-## Matching Butterfly Connectors (`0%` Supports — Hollow Open Sleeve)
+## Matching Butterfly Connectors (`0%` Supports — Solid)
 
-Tapered bottom lead-in (`2.0 mm`), **open bottom and open top** (hollow straight-through channel, `1.25 mm` walls) for springy snap-in locking and minimal filament.
+Solid butterfly connectors matching the bin grooves with a `1.2 mm` tapered bottom lead-in and `0.5 mm` top chamfer for easy insertion.
 
 ![Connector preview](images/preview_connector.png)
 
-| Fit Variant | 3MF | STL | Width × Thick × Height | Mass (PLA) |
-| :--- | :--- | :--- | :---: | :---: |
-| **Standard snug (`fit`)** | [`connector_fit.3mf`](connector_fit.3mf) | [`connector_fit.stl`](connector_fit.stl) | `16.60 × 4.72 × 20.00 mm` | `~1.1 g` |
-| **Press fit (`tight`)** | [`connector_tight.3mf`](connector_tight.3mf) | [`connector_tight.stl`](connector_tight.stl) | `16.93 × 4.90 × 20.00 mm` | `~1.1 g` |
-| **Easy slide (`loose`)** | [`connector_loose.3mf`](connector_loose.3mf) | [`connector_loose.stl`](connector_loose.stl) | `16.19 × 4.50 × 20.00 mm` | `~1.1 g` |
+| Fit Variant | 3MF | STL | Width × Thick × Height |
+| :--- | :--- | :--- | :---: |
+| **Standard snug (`fit`)** | [`connector_fit.3mf`](connector_fit.3mf) | [`connector_fit.stl`](connector_fit.stl) | `16.60 × 4.72 × 20.00 mm` |
+| **Press fit (`tight`)** | [`connector_tight.3mf`](connector_tight.3mf) | [`connector_tight.stl`](connector_tight.stl) | `16.93 × 4.90 × 20.00 mm` |
+| **Easy slide (`loose`)** | [`connector_loose.3mf`](connector_loose.3mf) | [`connector_loose.stl`](connector_loose.stl) | `16.19 × 4.50 × 20.00 mm` |
 
 - **Parametric connector source:** [`organizer_connector.scad`](organizer_connector.scad)
 
 ## Connector Compatibility
 
-All dovetail pockets match the uploaded reference system directly:
+All side grooves run **full height from bottom (`Z = 0`) to top (`Z = 30 mm`) with no bottom capping** (open at both top and bottom):
 - **Opening width:** `15.00 mm`
 - **Entry collar:** `0.40 mm` straight
 - **Flare:** `2.00 mm` deep → `17.80 mm` wide (`2.40 mm` total depth)
-- **Slot height:** `20.50 mm` down from top rim (fits existing `20.30 mm` clips flush!) with a `45°` support-free sloped bottom
+- **Slot height:** `30.00 mm` full-length through-groove (open top and bottom, no bottom cap)
 - **200×50×30 slots:** 4 evenly spaced on each `200 mm` side (`X = 25, 75, 125, 175 mm`), 1 centered on each `50 mm` end (`Y = 25 mm`)
 - **70×50×30 slots:** 1 centered on each `70 mm` side (`X = 35 mm`), 1 centered on each `50 mm` end (`Y = 25 mm`)
 

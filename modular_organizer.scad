@@ -38,8 +38,7 @@ slot_outer_w = 15.0;  // Opening width at outer wall face
 slot_inner_w = 17.8;  // Width at deepest part of dovetail flare
 slot_entry_d = 0.4;   // Short straight entry collar
 slot_total_d = 2.4;   // Total depth into wall
-slot_h       = 20.5;  // Height measured down from top rim (fits 20.3 mm clip)
-slot_bot_ch  = 2.0;   // 45-deg chamfer on bottom of slot for crisp support-free print
+slot_h       = bin_h; // Full height from bottom (Z=0) to top rim (Z=30), open both ends
 
 eps = 0.02;
 
@@ -65,26 +64,12 @@ module dovetail_2d() {
     ]);
 }
 
-// 3D dovetail slot cutter placed at Z = (bin_h - slot_h) .. bin_h,
-// with a clean 45-degree sloped bottom floor -> zero overhangs!
+// 3D dovetail slot cutter running FULL height from bottom (Z=0) to top (Z=h_bin),
+// completely open at both top and bottom with no bottom capping.
 module dovetail_slot_cutter(h_bin) {
-    z_bot = h_bin - slot_h;
-    union() {
-        // Main straight vertical slot
-        translate([0, 0, z_bot])
-            linear_extrude(height = slot_h + eps, convexity = 6)
-                dovetail_2d();
-
-        // Subtle sloped bottom transition (45-deg printable ramp below slot)
-        hull() {
-            translate([0, 0, z_bot])
-                linear_extrude(height = 0.01, convexity = 6)
-                    dovetail_2d();
-            translate([0, -slot_total_d, z_bot - slot_bot_ch])
-                linear_extrude(height = 0.01, convexity = 6)
-                    square([slot_outer_w, 0.01], center = true);
-        }
-    }
+    translate([0, 0, -eps])
+        linear_extrude(height = h_bin + 2 * eps, convexity = 6)
+            dovetail_2d();
 }
 
 // Smooth interior cavity with curved finger-scoop floor
