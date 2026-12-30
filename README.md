@@ -31,15 +31,32 @@ Solid butterfly connectors extruded straight from bottom to top (no `hull()` tap
 
 - **Parametric connector source:** [`organizer_connector.scad`](organizer_connector.scad)
 
+## 270 mm Drawer Master Puzzle Grid (Design Rule)
+
+The drawer depth is **`270 mm`** (`200 + 70 mm`). Every new bin size in this project inherits its side-groove positions from a single fixed **Master Puzzle Grid** so that any combination of bins totaling `270 mm` locks together with **flush front (`0 mm`) and back (`270 mm`) edges**:
+
+- **Master X groove coordinates (front `0 mm` → back `270 mm`):** `[25, 75, 125, 175, 235]` mm
+  - Front `0–200 mm` zone: `25, 75, 125, 175 mm` (`50 mm` pitch)
+  - Back `200–270 mm` zone: `235 mm` (`35 mm` from the back wall, `60 mm` after `175 mm`)
+- **Master Y groove coordinates (column widths in multiples of `50 mm`):** `25, 75, 125, ...` (`25 + 50k` mm)
+- **Rule for any bin spanning `[x_start, x_start + len]`:** include every master X groove at least `15 mm` from the bin ends (grooves are **not** evenly spaced when a bin enters the back `200–270 mm` zone).
+
+| Example 270 mm Column Layout | Bin Spans (`X`) | Local X Grooves (mm) | Front/Back Edges |
+| :--- | :--- | :--- | :---: |
+| **`200 + 70`** *(anchor)* | `[0..200]` + `[200..270]` | `[25, 75, 125, 175]` + `[35]` | Flush (`0` & `270`) |
+| **`100 + 100 + 70`** | `[0..100]` + `[100..200]` + `[200..270]` | `[25, 75]` + `[25, 75]` + `[35]` | Flush (`0` & `270`) |
+| **`100 + 170`** | `[0..100]` + `[100..270]` | `[25, 75]` + `[25, 75, 135]` | Flush (`0` & `270`) |
+| **`150 + 120`** | `[0..150]` + `[150..270]` | `[25, 75, 125]` + `[25, 85]` | Flush (`0` & `270`) |
+| **`270` (full depth)** | `[0..270]` | `[25, 75, 125, 175, 235]` | Flush (`0` & `270`) |
+
 ## Connector Compatibility
 
-All side grooves run **full height from bottom (`Z = 0`) to top (`Z = 30 mm`) with no bottom capping** (open at both top and bottom):
-- **Opening width:** `15.00 mm`
-- **Entry collar:** `0.40 mm` straight
-- **Flare:** `2.00 mm` deep → `17.80 mm` wide (`2.40 mm` total depth)
-- **Slot height:** `30.00 mm` full-length through-groove (open top and bottom, no bottom cap)
-- **200×50×30 slots:** 4 evenly spaced on each `200 mm` side (`X = 25, 75, 125, 175 mm`), 1 centered on each `50 mm` end (`Y = 25 mm`)
-- **70×50×30 slots:** 1 centered on each `70 mm` side (`X = 35 mm`), 1 centered on each `50 mm` end (`Y = 25 mm`)
+- **Verified Kobra X fit:** `connector_tight` (`c_w = 0.12 mm`, `half_t = 2.45 mm`, `16.93 × 4.90 × 20.00 mm`)
+- All side grooves run **full height from bottom (`Z = 0`) to top (`Z = 30 mm`) with no bottom capping** (open at both top and bottom):
+  - **Opening width:** `15.00 mm`
+  - **Entry collar:** `0.40 mm` straight
+  - **Flare:** `2.00 mm` deep → `17.80 mm` wide (`2.40 mm` total depth)
+  - **Slot height:** `30.00 mm` full-length through-groove (open top and bottom, no bottom cap)
 
 ## Recommended Print Settings (Anycubic Kobra X)
 

@@ -23,9 +23,30 @@ mode = "200x50x30";
 $fn = 36;
 
 /* [Organizer Dimensions (mm)] */
-bin_w     = 200.0;   // Outer width (X)
-bin_d     = 50.0;    // Outer depth (Y)
-bin_h     = 30.0;    // Outer height (Z)
+drawer_depth = 270.0; // Total drawer depth (200 + 70 = 270 mm)
+bin_w        = 200.0; // Outer depth along drawer (X)
+bin_d        = 50.0;  // Outer width across drawer (Y, multiples of 50 mm)
+bin_h        = 30.0;  // Outer height (Z)
+bin_x_start  = 0.0;   // Bin start position inside the 270 mm drawer (0 .. 270 - bin_w)
+
+// Master 270 mm drawer interlocking puzzle grid (anchored by 200 mm [0..200] + 70 mm [200..270]):
+//   - Front 200 mm zone: 25, 75, 125, 175 mm (50 mm pitch)
+//   - Back  70 mm zone: 235 mm (35 mm from back wall, 60 mm from 175 mm)
+// Any bin spanning [x_start, x_start + len] inherits ONLY the master grooves that fit
+// safely inside its walls (>= 15 mm from corners), so every combination totaling 270 mm
+// locks together like a puzzle with flush front (0 mm) and back (270 mm) edges.
+master_x_grid      = [25.0, 75.0, 125.0, 175.0, 235.0];
+min_edge_clearance = 15.0;
+
+function drawer_x_slots(x_start, len) = [
+    for (g = master_x_grid)
+        if (g >= x_start + min_edge_clearance && g <= x_start + len - min_edge_clearance)
+            g - x_start
+];
+
+function drawer_y_slots(width) = [
+    for (y = [25.0 : 50.0 : width - min_edge_clearance]) y
+];
 
 wall_t    = 4.2;     // Solid outer wall thickness (leaves 1.8 mm behind 2.4 mm slot)
 floor_t   = 3.2;     // Bottom floor thickness
@@ -134,26 +155,27 @@ module organizer_bin(w, d, h, x_slots, y_slots) {
 }
 
 // -----------------------------------------------------------------------------
-// Selector
+// Selector (all bins obey the 270 mm Master Puzzle Grid)
 // -----------------------------------------------------------------------------
 if (mode == "200x50x30") {
-    // 4 evenly spaced front/back slots (50 mm pitch) + 1 centered on each 50 mm end
-    organizer_bin(200.0, 50.0, 30.0, [25.0, 75.0, 125.0, 175.0], [25.0]);
+    // Drawer span [0..200] -> X slots: [25, 75, 125, 175], Y slots: [25]
+    organizer_bin(200.0, 50.0, 30.0, drawer_x_slots(0.0, 200.0), drawer_y_slots(50.0));
 } else if (mode == "70x50x30") {
-    // 1 centered slot on each 70 mm side + 1 centered on each 50 mm end
-    organizer_bin(70.0, 50.0, 30.0, [35.0], [25.0]);
+    // Drawer span [200..270] -> X slots: [35], Y slots: [25]
+    organizer_bin(70.0, 50.0, 30.0, drawer_x_slots(200.0, 70.0), drawer_y_slots(50.0));
 } else if (mode == "pair_preview") {
     // Preview both bins side-by-side interlocking via the exact uploaded connector!
     color([0.20, 0.62, 0.78])
-        organizer_bin(200.0, 50.0, 30.0, [25.0, 75.0, 125.0, 175.0], [25.0]);
+        organizer_bin(200.0, 50.0, 30.0, drawer_x_slots(0.0, 200.0), drawer_y_slots(50.0));
     color([0.92, 0.65, 0.20])
         translate([200.5, 0, 0])
-            organizer_bin(70.0, 50.0, 30.0, [35.0], [25.0]);
+            organizer_bin(70.0, 50.0, 30.0, drawer_x_slots(200.0, 70.0), drawer_y_slots(50.0));
     color([0.25, 0.25, 0.28])
         translate([200.25 - 2.65, 25.0 - 8.43, 9.7])
             rotate([0, 0, 90])
                 translate([0, -5.3, 0])
                     import("/home/antigravity/Tool-Organizer/Connector_fit.STL", convexity = 6);
 } else {
-    organizer_bin(bin_w, bin_d, bin_h, [bin_w / 2], [bin_d / 2]);
+    // Any custom bin at [bin_x_start .. bin_x_start + bin_w] automatically aligns with the 270 mm drawer!
+    organizer_bin(bin_w, bin_d, bin_h, drawer_x_slots(bin_x_start, bin_w), drawer_y_slots(bin_d));
 }
