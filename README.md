@@ -4,16 +4,22 @@ Parametric 3D-printable tool organizer bins matching the exact dovetail connecto
 
 ## Previews
 
-| `200 × 50 × 30 mm` | `70 × 50 × 30 mm` | Interlocked w/ `Connector_fit.STL` |
+| `200 × 50 × 30 mm` | `70 × 50 × 30 mm` | `270 mm` Puzzle Alignment (`200+70` × `150+120`) |
 | :---: | :---: | :---: |
-| ![200x50x30](images/preview_200x50x30.png) | ![70x50x30](images/preview_70x50x30.png) | ![Interlocked](images/preview_interlocked.png) |
+| ![200x50x30](images/preview_200x50x30.png) | ![70x50x30](images/preview_70x50x30.png) | ![270mm Puzzle](images/preview_puzzle_270_top.png) |
+
+| `150 × 100 × 30 mm` | `120 × 100 × 30 mm` |
+| :---: | :---: |
+| ![150x100x30](images/preview_150x100x30.png) | ![120x100x30](images/preview_120x100x30.png) |
 
 ## New Remodeled Files (`0%` Supports)
 
-| Size | 3MF (recommended) | STL | Volume (100% solid) |
-| :--- | :--- | :--- | :---: |
-| **`200 × 50 × 30 mm`** | [`organizer_200x50x30.3mf`](organizer_200x50x30.3mf) | [`organizer_200x50x30.stl`](organizer_200x50x30.stl) | `78.9 cm³` (~98 g PLA) |
-| **`70 × 50 × 30 mm`** | [`organizer_70x50x30.3mf`](organizer_70x50x30.3mf) | [`organizer_70x50x30.stl`](organizer_70x50x30.stl) | `33.0 cm³` (~41 g PLA) |
+| Size | 3MF (recommended) | STL | Drawer Span (`X`) | Local X / Y Grooves (mm) | Volume (100% solid) |
+| :--- | :--- | :--- | :---: | :---: | :---: |
+| **`200 × 50 × 30 mm`** | [`organizer_200x50x30.3mf`](organizer_200x50x30.3mf) | [`organizer_200x50x30.stl`](organizer_200x50x30.stl) | `0..200` | `[25, 75, 125, 175]` / `[25]` | `78.9 cm³` (~98 g PLA) |
+| **`70 × 50 × 30 mm`** | [`organizer_70x50x30.3mf`](organizer_70x50x30.3mf) | [`organizer_70x50x30.stl`](organizer_70x50x30.stl) | `200..270` | `[35]` / `[25]` | `33.0 cm³` (~41 g PLA) |
+| **`150 × 100 × 30 mm`** | [`organizer_150x100x30.3mf`](organizer_150x100x30.3mf) | [`organizer_150x100x30.stl`](organizer_150x100x30.stl) | `0..150` | `[25, 75, 125]` / `[25, 75]` | `91.8 cm³` (~114 g PLA) |
+| **`120 × 100 × 30 mm`** | [`organizer_120x100x30.3mf`](organizer_120x100x30.3mf) | [`organizer_120x100x30.stl`](organizer_120x100x30.stl) | `150..270` | `[25, 85]` / `[25, 75]` | `77.5 cm³` (~96 g PLA) |
 
 - **Parametric OpenSCAD source:** [`modular_organizer.scad`](modular_organizer.scad)
 

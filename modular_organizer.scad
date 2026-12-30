@@ -163,6 +163,26 @@ if (mode == "200x50x30") {
 } else if (mode == "70x50x30") {
     // Drawer span [200..270] -> X slots: [35], Y slots: [25]
     organizer_bin(70.0, 50.0, 30.0, drawer_x_slots(200.0, 70.0), drawer_y_slots(50.0));
+} else if (mode == "150x100x30") {
+    // Drawer span [0..150] -> X slots: [25, 75, 125], Y slots: [25, 75]
+    organizer_bin(150.0, 100.0, 30.0, drawer_x_slots(0.0, 150.0), drawer_y_slots(100.0));
+} else if (mode == "120x100x30") {
+    // Drawer span [150..270] -> X slots: [25, 85] (asymmetric!), Y slots: [25, 75]
+    // 25 mm groove end meets the 150 mm bin; 35 mm end sits flush at the 270 mm drawer back
+    organizer_bin(120.0, 100.0, 30.0, drawer_x_slots(150.0, 120.0), drawer_y_slots(100.0));
+} else if (mode == "drawer_puzzle_preview") {
+    // Visual verification: [200x50 + 70x50] side-by-side with [150x100 + 120x100] = 270 mm flush!
+    color([0.20, 0.62, 0.78])
+        organizer_bin(200.0, 50.0, 30.0, drawer_x_slots(0.0, 200.0), drawer_y_slots(50.0));
+    color([0.92, 0.65, 0.20])
+        translate([200.2, 0, 0])
+            organizer_bin(70.0, 50.0, 30.0, drawer_x_slots(200.0, 70.0), drawer_y_slots(50.0));
+    color([0.32, 0.72, 0.45])
+        translate([0, 50.2, 0])
+            organizer_bin(150.0, 100.0, 30.0, drawer_x_slots(0.0, 150.0), drawer_y_slots(100.0));
+    color([0.78, 0.42, 0.52])
+        translate([150.2, 50.2, 0])
+            organizer_bin(120.0, 100.0, 30.0, drawer_x_slots(150.0, 120.0), drawer_y_slots(100.0));
 } else if (mode == "pair_preview") {
     // Preview both bins side-by-side interlocking via the exact uploaded connector!
     color([0.20, 0.62, 0.78])
