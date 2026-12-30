@@ -17,15 +17,17 @@ Parametric 3D-printable tool organizer bins matching the exact dovetail connecto
 
 - **Parametric OpenSCAD source:** [`modular_organizer.scad`](modular_organizer.scad)
 
-## Matching Butterfly Connectors (`0%` Supports)
+## Matching Butterfly Connectors (`0%` Supports — Hollow Open Sleeve)
+
+Tapered bottom lead-in (`2.0 mm`), **open bottom and open top** (hollow straight-through channel, `1.25 mm` walls) for springy snap-in locking and minimal filament.
 
 ![Connector preview](images/preview_connector.png)
 
 | Fit Variant | 3MF | STL | Width × Thick × Height | Mass (PLA) |
 | :--- | :--- | :--- | :---: | :---: |
-| **Standard snug (`fit`)** | [`connector_fit.3mf`](connector_fit.3mf) | [`connector_fit.stl`](connector_fit.stl) | `16.60 × 4.72 × 20.00 mm` | `~1.8 g` |
-| **Press fit (`tight`)** | [`connector_tight.3mf`](connector_tight.3mf) | [`connector_tight.stl`](connector_tight.stl) | `16.93 × 4.90 × 20.00 mm` | `~1.9 g` |
-| **Easy slide (`loose`)** | [`connector_loose.3mf`](connector_loose.3mf) | [`connector_loose.stl`](connector_loose.stl) | `16.19 × 4.50 × 20.00 mm` | `~1.7 g` |
+| **Standard snug (`fit`)** | [`connector_fit.3mf`](connector_fit.3mf) | [`connector_fit.stl`](connector_fit.stl) | `16.60 × 4.72 × 20.00 mm` | `~1.1 g` |
+| **Press fit (`tight`)** | [`connector_tight.3mf`](connector_tight.3mf) | [`connector_tight.stl`](connector_tight.stl) | `16.93 × 4.90 × 20.00 mm` | `~1.1 g` |
+| **Easy slide (`loose`)** | [`connector_loose.3mf`](connector_loose.3mf) | [`connector_loose.stl`](connector_loose.stl) | `16.19 × 4.50 × 20.00 mm` | `~1.1 g` |
 
 - **Parametric connector source:** [`organizer_connector.scad`](organizer_connector.scad)
 
