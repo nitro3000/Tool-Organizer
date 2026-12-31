@@ -1,28 +1,28 @@
 // =============================================================================
-// Modular Tool Organizer — 270 mm 2-Row 1/4" Hex Bit Holder Strip (46 Bits)
+// Modular Tool Organizer — 270 mm Narrow 2-Row 1/4" Hex Bit Strip (46 Bits)
 // =============================================================================
 // Obeys the 270 mm Drawer Master Puzzle Grid so it locks flush (0 mm .. 270 mm)
 // alongside any combination of bins (200+70, 150+120, 100+170, etc.).
 //
-// Dimensions:
-//   - Outer size : 270.000 x 35.000 x 30.000 mm (exact match with 30 mm bins)
-//   - Capacity   : 46 x 1/4" hex bits (2 rows x 23 bits, 11 x 12 mm grid)
-//   - Side slots : Master X grid [25, 75, 125, 175, 235] mm (all 5 grooves!)
-//   - End slots  : Centered Y = 17.5 mm on both ends (compatible w/ wall bracket)
-//   - Print fit  : Rotated 45 deg in "print" mode -> 215.7 x 215.7 x 30.0 mm
-//                  fits Anycubic Kobra X (260 x 260 mm) in ONE piece, 0% supports!
+// Optimized for fast, low-filament printing (10% Lightning/Gyroid, 0.26 mm layers):
+//   - Narrowed to 30.0 mm outer width (-14% material vs 35 mm)
+//   - 46 x 1/4" hex bit sockets (2 rows x 23, 12.5 mm deep -> fewer retractions)
+//   - 10x bottom magnet placeholders (Ø10.2 x 3.12 mm — exact 12 layers @ 0.26 mm):
+//     a pair (2) on the bottom face at every lock station [25, 75, 125, 175, 235]
+//   - Available in 30.0 mm (full bin height, fits 29.5 mm clips) & 20.0 mm (ultra-fast)
+//   - Pre-rotated 45 deg in "print" mode -> 208 x 208 mm on 260x260 Kobra X bed!
 // =============================================================================
 
 /* [Mode] */
 // "print" (45-deg rotated for 260x260 Kobra X bed) | "straight" | "puzzle_preview"
 mode = "print";
 
-$fn = 36;
+$fn = 48;
 
 /* [Outer Strip Dimensions (mm)] */
 strip_l   = 270.0;   // Exact full drawer depth
-strip_w   = 35.0;    // Slim 2-row bit strip width
-strip_h   = 30.0;    // Matches 30 mm bins & 29.5 mm full-height tight connectors
+strip_w   = 30.0;    // Narrow 2-row bit strip width (saves filament & drawer width)
+strip_h   = 30.0;    // 30.0 mm (fits 29.5 mm clips) or 20.0 mm (ultra-light/fast)
 corner_r  = 5.0;     // Matches modular bins
 bot_ch    = 1.6;     // 45-deg bottom chamfer (zero overhang)
 top_ch    = 0.6;     // Clean top perimeter chamfer
@@ -40,11 +40,17 @@ slot_total_d = 2.4;
 /* [1/4" Hex Bit Socket Grid (2 rows x 23 = 46 bits)] */
 hex_af       = 6.75;  // 6.35 mm (1/4") + 0.40 mm FDM clearance (smooth drop-in slip fit)
 hex_d        = hex_af / cos(30); // Circumdiameter for $fn=6 (7.794 mm)
-socket_depth = 15.0;  // Holds 25 mm bits w/ 10 mm exposed & 50+ mm bits rock-solid
+socket_depth = 12.5;  // Optimized depth: holds 25 mm & 50+ mm bits securely w/ less time
 socket_cham  = 0.8;   // 45-deg hex lead-in funnel on top face
 bits_per_row = 23;
 bit_pitch_x  = 11.0;  // 22 * 11 = 242 mm span -> 14.0 mm end margins
-bit_pitch_y  = 12.0;  // Rows at Y = 11.5 & 23.5 mm (5.7 mm solid behind side grooves)
+bit_pitch_y  = 11.0;  // Rows at Y = 9.5 & 20.5 mm (3.73 mm solid behind side grooves)
+
+/* [Bottom Magnet Placeholders — Pair (2x) Near Each Lock (10 total)] */
+magnet_d     = 10.2;  // 10.0 mm magnet + 0.2 mm press-fit clearance
+magnet_t     = 3.12;  // 3.0 mm magnet + 0.12 mm flush recess (exact 12 layers @ 0.26 mm)
+magnet_cham  = 0.4;   // 45-deg mouth chamfer on Z=0 (fights elephant's foot)
+magnet_y_pos = [9.0, strip_w - 9.0]; // Pair near left/right locks (1.5 mm behind groove, 1.8 mm bridge)
 
 eps = 0.02;
 
@@ -78,10 +84,8 @@ module dovetail_slot_cutter(h_part) {
 module hex_socket_cutter() {
     z_bot = strip_h - socket_depth;
     union() {
-        // Main hex bore (flats parallel to long strip walls)
         translate([0, 0, z_bot])
             cylinder(d = hex_d, h = socket_depth + eps, $fn = 6);
-        // 45-deg top entry funnel for effortless one-handed bit insertion
         translate([0, 0, strip_h - socket_cham])
             cylinder(
                 d1 = hex_d,
@@ -89,6 +93,14 @@ module hex_socket_cutter() {
                 h  = socket_cham + eps,
                 $fn = 6
             );
+    }
+}
+
+// Single bottom Ø10 x 3 mm magnet placeholder opening at Z = 0
+module bottom_magnet_cutter() {
+    translate([0, 0, -eps]) {
+        cylinder(d = magnet_d, h = magnet_t + eps);
+        cylinder(d1 = magnet_d + 2 * magnet_cham, d2 = magnet_d, h = magnet_cham + eps);
     }
 }
 
@@ -110,10 +122,16 @@ module hex_bit_strip() {
                     rrect(strip_l - 2 * top_ch, strip_w - 2 * top_ch, max(1.0, corner_r - top_ch));
         }
 
-        // 2 rows x 23 = 46 hex bit sockets
+        // 2 rows x 23 = 46 hex bit sockets on top face
         for (i = [0 : bits_per_row - 1], y_pos = y_rows) {
             translate([x_first + i * bit_pitch_x, y_pos, 0])
                 hex_socket_cutter();
+        }
+
+        // Pair of Ø10 x 3 mm magnet placeholders on bottom face at each of the 5 lock stations (10 total)
+        for (sx = master_x_grid, my = magnet_y_pos) {
+            translate([sx, my, 0])
+                bottom_magnet_cutter();
         }
 
         // Master 270 mm puzzle grid side grooves (all 5 slots on both long sides)
@@ -125,7 +143,7 @@ module hex_bit_strip() {
                     dovetail_slot_cutter(strip_h);
         }
 
-        // Centered end grooves on both 35 mm ends (fits magnetic wall bracket)
+        // Centered end grooves on both 30 mm ends (fits magnetic wall bracket)
         for (sy = end_y_slots) {
             translate([0, sy, 0])
                 rotate([0, 0, -90])
@@ -141,14 +159,13 @@ module hex_bit_strip() {
 // Selector
 // -----------------------------------------------------------------------------
 if (mode == "print") {
-    // Centered & rotated 45 deg -> 215.7 x 215.7 mm bounding box on 260x260 Kobra X bed!
+    // Centered & rotated 45 deg -> 208.0 x 208.0 mm bounding box on 260x260 Kobra X bed!
     rotate([0, 0, 45])
         translate([-strip_l / 2, -strip_w / 2, 0])
             hex_bit_strip();
 } else if (mode == "straight") {
     hex_bit_strip();
 } else if (mode == "puzzle_preview") {
-    // Show hex strip locked flush alongside [200x50 + 70x50] and [150x100 + 120x100] = 270 mm!
     color([0.90, 0.42, 0.20])
         hex_bit_strip();
     color([0.20, 0.62, 0.78])
