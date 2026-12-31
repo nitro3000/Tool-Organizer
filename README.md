@@ -20,8 +20,9 @@ Parametric 3D-printable tool organizer bins matching the exact dovetail connecto
 | **`70 × 50 × 30 mm`** | [`organizer_70x50x30.3mf`](organizer_70x50x30.3mf) | [`organizer_70x50x30.stl`](organizer_70x50x30.stl) | `200..270` | `[35]` / `[25]` | `33.0 cm³` (~41 g PLA) |
 | **`150 × 100 × 30 mm`** | [`organizer_150x100x30.3mf`](organizer_150x100x30.3mf) | [`organizer_150x100x30.stl`](organizer_150x100x30.stl) | `0..150` | `[25, 75, 125]` / `[25, 75]` | `91.8 cm³` (~114 g PLA) |
 | **`120 × 100 × 30 mm`** | [`organizer_120x100x30.3mf`](organizer_120x100x30.3mf) | [`organizer_120x100x30.stl`](organizer_120x100x30.stl) | `150..270` | `[25, 85]` / `[25, 75]` | `77.5 cm³` (~96 g PLA) |
+| **`270 × 35 × 30 mm` 1/4" Hex Bit Strip (46 bits)** | [`hex_bit_strip_270x35x30.3mf`](hex_bit_strip_270x35x30.3mf) | [`hex_bit_strip_270x35x30.stl`](hex_bit_strip_270x35x30.stl) | `0..270` | `[25, 75, 125, 175, 235]` / `[17.5]` | `~125 g` (15% infill) |
 
-- **Parametric OpenSCAD source:** [`modular_organizer.scad`](modular_organizer.scad)
+- **Parametric OpenSCAD sources:** [`modular_organizer.scad`](modular_organizer.scad) · [`organizer_hex_bit_strip.scad`](organizer_hex_bit_strip.scad)
 
 ## Matching Butterfly Connectors (`0%` Supports — Full-Height `29.5 mm`, Tight Default)
 
