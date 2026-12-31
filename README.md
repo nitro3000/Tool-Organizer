@@ -21,7 +21,7 @@ Parametric 3D-printable tool organizer bins matching the exact dovetail connecto
 | **`150 × 100 × 30 mm`** | [`organizer_150x100x30.3mf`](organizer_150x100x30.3mf) | [`organizer_150x100x30.stl`](organizer_150x100x30.stl) | `0..150` | `[25, 75, 125]` / `[25, 75]` | `91.8 cm³` (~114 g PLA) |
 | **`120 × 100 × 30 mm`** | [`organizer_120x100x30.3mf`](organizer_120x100x30.3mf) | [`organizer_120x100x30.stl`](organizer_120x100x30.stl) | `150..270` | `[25, 85]` / `[25, 75]` | `77.5 cm³` (~96 g PLA) |
 | **`270 × 30 × 30 mm` Hex Strip (46 bits + 10 magnets)** | [`hex_bit_strip_270x30x30.3mf`](hex_bit_strip_270x30x30.3mf) | [`hex_bit_strip_270x30x30.stl`](hex_bit_strip_270x30x30.stl) | `0..270` | `[25, 75, 125, 175, 235]` / `[15]` | `202.2 cm³` (~80 g @ 10%) |
-| **`270 × 30 × 20 mm` Low-Profile Hex Strip (fast)** | [`hex_bit_strip_270x30x20.3mf`](hex_bit_strip_270x30x20.3mf) | [`hex_bit_strip_270x30x20.stl`](hex_bit_strip_270x30x20.stl) | `0..270` | `[25, 75, 125, 175, 235]` / `[15]` | `126.0 cm³` (~52 g @ 10%) |
+| **`270 × 30 × 17 mm` Low-Profile Hex Strip (fast)** | [`hex_bit_strip_270x30x17.3mf`](hex_bit_strip_270x30x17.3mf) | [`hex_bit_strip_270x30x17.stl`](hex_bit_strip_270x30x17.stl) | `0..270` | `[25, 75, 125, 175, 235]` / `[15]` | `104.1 cm³` (~42 g @ 10%) |
 
 - **Parametric OpenSCAD sources:** [`modular_organizer.scad`](modular_organizer.scad) · [`organizer_hex_bit_strip.scad`](organizer_hex_bit_strip.scad)
 
@@ -36,6 +36,7 @@ Solid butterfly connectors extruded straight from bottom to top (no `hull()` tap
 | Variant / Plate | 3MF (recommended) | STL | Dimensions | Mass (100% PLA) |
 | :--- | :--- | :--- | :---: | :---: |
 | **`tight` *(default, single)*** | [`connector_tight.3mf`](connector_tight.3mf) | [`connector_tight.stl`](connector_tight.stl) | `16.93 × 4.90 × 29.50 mm` | `~2.8 g` |
+| **`tight` low-profile (`16.5 mm`)** *(for 17 mm strip)* | [`connector_tight_16.5mm.3mf`](connector_tight_16.5mm.3mf) | [`connector_tight_16.5mm.stl`](connector_tight_16.5mm.stl) | `16.93 × 4.90 × 16.50 mm` | `~1.6 g` |
 | **`tight` magnetic (`2× Ø10×3 mm`)** | [`connector_tight_magnetic.3mf`](connector_tight_magnetic.3mf) | [`connector_tight_magnetic.stl`](connector_tight_magnetic.stl) | `16.93 × 29.50 × 4.90 mm` *(flat)* | `~2.2 g` |
 | **`tight` 10× plate (`2×5`)** | [`connector_tight_plate_10x.3mf`](connector_tight_plate_10x.3mf) | [`connector_tight_plate_10x.stl`](connector_tight_plate_10x.stl) | `40.93 × 56.90 × 29.50 mm` | `~28.1 g` |
 | **`tight` 20× plate (`4×5`)** | [`connector_tight_plate_20x.3mf`](connector_tight_plate_20x.3mf) | [`connector_tight_plate_20x.stl`](connector_tight_plate_20x.stl) | `88.93 × 56.90 × 29.50 mm` | `~56.2 g` |
